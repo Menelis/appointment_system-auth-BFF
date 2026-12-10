@@ -27,10 +27,10 @@ public interface KeycloakApiClient {
     ResponseEntity<KeycloakRoleSummary> getRole(@PathVariable("realm") String realm, @PathVariable("role") String role);
 
     @PostExchange(
-            value = "/admin/relams/{realm}/users/{userId}/role-mappings/realm",
+            value = "/admin/realms/{realm}/users/{userId}/role-mappings/realm",
             contentType = MediaType.APPLICATION_JSON_VALUE)
     ResponseEntity<Void> mapUserToRole(
             @PathVariable("realm") String realm,
             @PathVariable("userId") String userId,
-            @RequestBody KeycloakRoleSummary roleSummary);
+            @RequestBody List<KeycloakRoleSummary> roles);
 }

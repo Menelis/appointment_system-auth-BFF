@@ -62,8 +62,8 @@ public class UserService {
         if (log.isTraceEnabled()) {
             log.trace("KeycloakRoleSummary=[{}]", roleSummary);
         }
-        ResponseEntity<Void> responseEntity =
-                keycloakApiClient.mapUserToRole(configurationProperties.getRealm(), userSummary.id(), roleSummary);
+        ResponseEntity<Void> responseEntity = keycloakApiClient.mapUserToRole(
+                configurationProperties.getRealm(), userSummary.id(), List.of(roleSummary));
         if (responseEntity.getStatusCode().is2xxSuccessful()) {
             return;
         }
