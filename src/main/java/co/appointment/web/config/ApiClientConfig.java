@@ -23,7 +23,7 @@ public class ApiClientConfig {
 
     @Bean
     public KeycloakApiClient keycloakApiClient(final ApplicationConfigurationProperties configurationProperties) {
-        ApplicationConfigurationProperties.WebClient keycloakWebConfig = configurationProperties.getKeycloakApi();
+        ApplicationConfigurationProperties.WebClient keycloakWebConfig = configurationProperties.getKeycloakAdmin();
 
         RestClient restClient = RestClient.builder()
                 .baseUrl(keycloakWebConfig.getBaseUrl())

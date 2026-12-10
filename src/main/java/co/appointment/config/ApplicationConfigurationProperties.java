@@ -8,12 +8,11 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 public class ApplicationConfigurationProperties {
     private String realm;
 
-    private WebClient keycloakApi;
+    private WebClient keycloakAdmin;
 
     @Data
     public static class WebClient {
         private String baseUrl;
-        private boolean enabled;
         private int connectTimeOutMillis;
         private OAuth2ConfigurationProperties oauth2;
     }
